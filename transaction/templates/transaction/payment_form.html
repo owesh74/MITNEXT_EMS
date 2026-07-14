@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>
+
+                Payment
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="alert alert-success">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Invoice</label>
+
+                        {{ form.invoice }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Payment Date</label>
+
+                        {{ form.payment_date }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Payment Mode</label>
+
+                        {{ form.payment_mode }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Amount</label>
+
+                        {{ form.amount }}
+
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label>Transaction ID</label>
+
+                        {{ form.transaction_id }}
+
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label>Remarks</label>
+
+                        {{ form.remarks }}
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary">
+
+                    Save Payment
+
+                </button>
+
+                <a href="{% url 'payment_list' %}" class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
