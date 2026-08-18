@@ -1,136 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout/app_shell.html" %}
 
-<head>
+{% block page_title %}GST Configuration{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GST Configuration</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    <div class="card shadow">
-
-        <div class="card-header bg-primary text-white">
-
-            <h4>
-
-                GST Configuration
-
-            </h4>
-
-        </div>
-
-        <div class="card-body">
-
-            {% if messages %}
-
-                {% for message in messages %}
-
-                    <div class="alert alert-success">
-
-                        {{ message }}
-
-                    </div>
-
-                {% endfor %}
-
-            {% endif %}
-
-            <form method="POST">
-
-                {% csrf_token %}
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>GST Name</label>
-
-                        {{ form.gst_name }}
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>GST Percentage</label>
-
-                        {{ form.gst_percentage }}
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        <label>CGST</label>
-
-                        {{ form.cgst }}
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        <label>SGST</label>
-
-                        {{ form.sgst }}
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        <label>IGST</label>
-
-                        {{ form.igst }}
-
-                    </div>
-
-                    <div class="col-md-12 mb-3">
-
-                        <div class="form-check">
-
-                            {{ form.is_active }}
-
-                            <label class="form-check-label">
-
-                                Active
-
-                            </label>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-
-                    Save
-
-                </button>
-
-                <a href="{% url 'gst_list' %}" class="btn btn-secondary">
-
-                    Back
-
-                </a>
-
-            </form>
-
-        </div>
-
-    </div>
-
+<div class="page-heading">
+    <h2>GST Configuration</h2>
+    <p>Add or update a GST slab</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<div class="shell-card">
+    <div class="shell-card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">GST Name</label>
+                    {{ form.gst_name }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">GST Percentage</label>
+                    {{ form.gst_percentage }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">CGST</label>
+                    {{ form.cgst }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">SGST</label>
+                    {{ form.sgst }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">IGST</label>
+                    {{ form.igst }}
+                </div>
+                <div class="col-md-12 mb-3">
+                    <div class="form-check">
+                        {{ form.is_active }}
+                        <label class="form-check-label">Active</label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn-shell-primary">Save</button>
+            <a href="{% url 'gst_list' %}" class="btn btn-outline-secondary"
+               hx-get="{% url 'gst_list' %}" hx-select="#main-content" hx-target="#main-content"
+               hx-swap="outerHTML" hx-push-url="true">
+                Back
+            </a>
+        </form>
+    </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

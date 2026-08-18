@@ -1,139 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout/app_shell.html" %}
 
-<head>
+{% block page_title %}Payments{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Payments</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    {% if messages %}
-
-        {% for message in messages %}
-
-            <div class="alert alert-success alert-dismissible fade show">
-
-                {{ message }}
-
-                <button class="btn-close" data-bs-dismiss="alert"></button>
-
-            </div>
-
-        {% endfor %}
-
-    {% endif %}
-
-    <div class="card shadow">
-
-        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-
-            <h4 class="mb-0">Payments</h4>
-
-            <a href="{% url 'add_payment' %}" class="btn btn-light">
-
-                + Add Payment
-
-            </a>
-
-        </div>
-
-        <div class="card-body">
-
-            <table class="table table-bordered table-hover text-center align-middle">
-
-                <thead class="table-dark">
-
-                    <tr>
-
-                        <th>Invoice</th>
-                        <th>Date</th>
-                        <th>Mode</th>
-                        <th>Amount</th>
-                        <th>Transaction ID</th>
-                        <th width="180">Action</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for payment in payments %}
-
-                    <tr>
-
-                        <td>{{ payment.invoice.invoice_number }}</td>
-
-                        <td>{{ payment.payment_date }}</td>
-
-                        <td>{{ payment.payment_mode }}</td>
-
-                        <td>₹ {{ payment.amount }}</td>
-
-                        <td>{{ payment.transaction_id }}</td>
-
-                        <td>
-
-                            <a href="{% url 'edit_payment' payment.id %}" class="btn btn-warning btn-sm">
-
-                                Edit
-
-                            </a>
-
-                            <a href="{% url 'delete_payment' payment.id %}"
-                               class="btn btn-danger btn-sm"
-                               onclick="return confirm('Delete this payment?');">
-
-                                Delete
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-
-                        <td colspan="6">
-
-                            No Payments Found.
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
-
-                Back to Dashboard
-
-            </a>
-
-        </div>
-
+<div class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h2>Payments</h2>
+        <p>Payments received against invoices</p>
     </div>
-
+    <a href="{% url 'add_payment' %}" class="btn-shell-primary text-decoration-none"
+       hx-get="{% url 'add_payment' %}" hx-select="#main-content" hx-target="#main-content"
+       hx-swap="outerHTML" hx-push-url="true">
+        <i class="fa-solid fa-plus me-1"></i> Add Payment
+    </a>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<div class="shell-card">
+    <div class="shell-card-body p-0">
+        <table class="shell-table">
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Date</th>
+                    <th>Mode</th>
+                    <th>Amount</th>
+                    <th>Transaction ID</th>
+                    <th width="180">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.invoice.invoice_number }}</td>
+                    <td>{{ payment.payment_date }}</td>
+                    <td>{{ payment.payment_mode }}</td>
+                    <td>₹ {{ payment.amount }}</td>
+                    <td>{{ payment.transaction_id }}</td>
+                    <td>
+                        <a href="{% url 'edit_payment' payment.id %}" class="btn btn-sm btn-outline-primary"
+                           hx-get="{% url 'edit_payment' payment.id %}" hx-select="#main-content"
+                           hx-target="#main-content" hx-swap="outerHTML" hx-push-url="true">
+                            Edit
+                        </a>
+                        <a href="{% url 'delete_payment' payment.id %}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Delete this payment?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No Payments Found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

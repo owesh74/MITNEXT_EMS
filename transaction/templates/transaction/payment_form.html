@@ -1,128 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout/app_shell.html" %}
 
-<head>
+{% block page_title %}Payment{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Payment</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    <div class="card shadow">
-
-        <div class="card-header bg-primary text-white">
-
-            <h4>
-
-                Payment
-
-            </h4>
-
-        </div>
-
-        <div class="card-body">
-
-            {% if messages %}
-
-                {% for message in messages %}
-
-                    <div class="alert alert-success">
-
-                        {{ message }}
-
-                    </div>
-
-                {% endfor %}
-
-            {% endif %}
-
-            <form method="POST">
-
-                {% csrf_token %}
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>Invoice</label>
-
-                        {{ form.invoice }}
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>Payment Date</label>
-
-                        {{ form.payment_date }}
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>Payment Mode</label>
-
-                        {{ form.payment_mode }}
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label>Amount</label>
-
-                        {{ form.amount }}
-
-                    </div>
-
-                    <div class="col-md-12 mb-3">
-
-                        <label>Transaction ID</label>
-
-                        {{ form.transaction_id }}
-
-                    </div>
-
-                    <div class="col-md-12 mb-3">
-
-                        <label>Remarks</label>
-
-                        {{ form.remarks }}
-
-                    </div>
-
-                </div>
-
-                <button class="btn btn-primary">
-
-                    Save Payment
-
-                </button>
-
-                <a href="{% url 'payment_list' %}" class="btn btn-secondary">
-
-                    Back
-
-                </a>
-
-            </form>
-
-        </div>
-
-    </div>
-
+<div class="page-heading">
+    <h2>Payment</h2>
+    <p>Record or update a payment against an invoice</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<div class="shell-card">
+    <div class="shell-card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Invoice</label>
+                    {{ form.invoice }}
+                    {% if form.invoice.errors %}
+                        <div class="text-danger small mt-1">{{ form.invoice.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Payment Date</label>
+                    {{ form.payment_date }}
+                    {% if form.payment_date.errors %}
+                        <div class="text-danger small mt-1">{{ form.payment_date.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Payment Mode</label>
+                    {{ form.payment_mode }}
+                    {% if form.payment_mode.errors %}
+                        <div class="text-danger small mt-1">{{ form.payment_mode.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Amount</label>
+                    {{ form.amount }}
+                    {% if form.amount.errors %}
+                        <div class="text-danger small mt-1">{{ form.amount.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Transaction ID</label>
+                    {{ form.transaction_id }}
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Remarks</label>
+                    {{ form.remarks }}
+                </div>
+            </div>
+            <button class="btn-shell-primary">Save Payment</button>
+            <a href="{% url 'payment_list' %}" class="btn btn-outline-secondary"
+               hx-get="{% url 'payment_list' %}" hx-select="#main-content" hx-target="#main-content"
+               hx-swap="outerHTML" hx-push-url="true">
+                Back
+            </a>
+        </form>
+    </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}

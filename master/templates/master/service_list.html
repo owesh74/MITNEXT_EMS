@@ -1,173 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout/app_shell.html" %}
 
-<head>
+{% block page_title %}Services{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Services</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    {% if messages %}
-
-        {% for message in messages %}
-
-            <div class="alert alert-success alert-dismissible fade show">
-
-                {{ message }}
-
-                <button class="btn-close" data-bs-dismiss="alert"></button>
-
-            </div>
-
-        {% endfor %}
-
-    {% endif %}
-
-    <div class="card shadow">
-
-        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-
-            <h4 class="mb-0">
-
-                Services
-
-            </h4>
-
-            <a href="{% url 'add_service' %}" class="btn btn-light">
-
-                + Add Service
-
-            </a>
-
-        </div>
-
-        <div class="card-body">
-
-            <table class="table table-bordered table-hover align-middle text-center">
-
-                <thead class="table-dark">
-
-                    <tr>
-
-                        <th>ID</th>
-
-                        <th>Service Code</th>
-
-                        <th>Service Name</th>
-
-                        <th>Price</th>
-
-                        <th>GST</th>
-
-                        <th>Status</th>
-
-                        <th width="180">Action</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                {% for service in services %}
-
-                    <tr>
-
-                        <td>{{ service.id }}</td>
-
-                        <td>{{ service.service_code }}</td>
-
-                        <td>{{ service.service_name }}</td>
-
-                        <td>₹ {{ service.price }}</td>
-
-                        <td>{{ service.gst.gst_percentage }} %</td>
-
-                        <td>
-
-                            {% if service.is_active %}
-
-                                <span class="badge bg-success">
-
-                                    Active
-
-                                </span>
-
-                            {% else %}
-
-                                <span class="badge bg-danger">
-
-                                    Inactive
-
-                                </span>
-
-                            {% endif %}
-
-                        </td>
-
-                        <td>
-
-                            <a href="{% url 'edit_service' service.id %}"
-                               class="btn btn-warning btn-sm">
-
-                                Edit
-
-                            </a>
-
-                            <a href="{% url 'delete_service' service.id %}"
-                               class="btn btn-danger btn-sm"
-                               onclick="return confirm('Delete this service?');">
-
-                                Delete
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                {% empty %}
-
-                    <tr>
-
-                        <td colspan="7">
-
-                            No Services Found.
-
-                        </td>
-
-                    </tr>
-
-                {% endfor %}
-
-                </tbody>
-
-            </table>
-
-            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
-
-                Back to Dashboard
-
-            </a>
-
-        </div>
-
+<div class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h2>Services</h2>
+        <p>Manage the services your company offers</p>
     </div>
-
+    <a href="{% url 'add_service' %}" class="btn-shell-primary text-decoration-none"
+       hx-get="{% url 'add_service' %}" hx-select="#main-content" hx-target="#main-content"
+       hx-swap="outerHTML" hx-push-url="true">
+        <i class="fa-solid fa-plus me-1"></i> Add Service
+    </a>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<div class="shell-card">
+    <div class="shell-card-body p-0">
+        <table class="shell-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Service Code</th>
+                    <th>Service Name</th>
+                    <th>Price</th>
+                    <th>GST</th>
+                    <th>Status</th>
+                    <th width="180">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for service in services %}
+                <tr>
+                    <td>{{ service.id }}</td>
+                    <td>{{ service.service_code }}</td>
+                    <td>{{ service.service_name }}</td>
+                    <td>₹ {{ service.price }}</td>
+                    <td>{{ service.gst.gst_percentage }} %</td>
+                    <td>
+                        {% if service.is_active %}
+                            <span class="badge-active">Active</span>
+                        {% else %}
+                            <span class="badge-inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'edit_service' service.id %}" class="btn btn-sm btn-outline-primary"
+                           hx-get="{% url 'edit_service' service.id %}" hx-select="#main-content"
+                           hx-target="#main-content" hx-swap="outerHTML" hx-push-url="true">
+                            Edit
+                        </a>
+                        <a href="{% url 'delete_service' service.id %}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Delete this service?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No Services Found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 
-</body>
-
-</html>
+{% endblock %}
